@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A private review gallery for the wordless Portland Desk comic-page sequence, with readable story beats for all thirteen episodes.">
+  <title>Portland Desk · Comic Pages · Review Gallery</title>
+  <link id="theme-tokens" rel="stylesheet" href="../../../docs/tokens.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#chapter">Skip to comic page</a>
+  <header class="masthead">
+    <div class="eyebrow">Harrowmere Northwest / Learning Narrative Kit</div>
+    <h1>Portland Desk <span>— Comic Pages</span></h1>
+    <p>Thirteen chapters. One apprentice’s path from the Gresham dock to an incident-response handoff.</p>
+    <div class="review-note" role="note"><span class="note-dot" aria-hidden="true"></span><strong>Source review only.</strong> This gallery is not the published prototype. Comic art is intentionally wordless; the story text below remains selectable and screen-reader friendly.</div>
+  </header>
+
+  <div class="gallery-layout">
+    <aside class="chapter-rail" aria-labelledby="episodes-heading">
+      <div class="rail-heading">
+        <h2 id="episodes-heading">Episodes</h2>
+        <span>00–12</span>
+      </div>
+      <nav aria-label="Choose a Portland Desk episode">
+        <ol id="episode-list" class="episode-list"></ol>
+      </nav>
+      <p class="rail-footnote">Use these links, the page buttons, or the left and right arrow keys to move through the story.</p>
+    </aside>
+
+    <main id="chapter" class="chapter" tabindex="-1">
+      <div class="mobile-select">
+        <label for="episode-select">Choose an episode</label>
+        <select id="episode-select" aria-label="Episode"></select>
+      </div>
+
+      <div class="chapter-heading">
+        <div>
+          <div class="chapter-kicker"><span id="episode-number">EPISODE 00</span> <span aria-hidden="true">/</span> <span id="episode-act">ACT I · GETTING IN</span></div>
+          <h2 id="chapter-title" tabindex="-1">The Four Rubber Bands</h2>
+          <p id="chapter-context" class="chapter-context">Gresham warehouse · Late July · Age 20</p>
+        </div>
+        <span id="chapter-progress" class="progress-chip" aria-label="Chapter 1 of 13">1 / 13</span>
+      </div>
+
+      <figure class="comic-sheet" aria-labelledby="chapter-title" aria-describedby="comic-description">
+        <div class="art-frame">
+          <img id="comic-art" alt="Wordless multi-panel comic for The Four Rubber Bands. The accompanying story beats follow the picture." loading="eager" decoding="async">
+          <div id="art-fallback" class="art-fallback" hidden>
+            <span class="fallback-symbol" aria-hidden="true">✦</span>
+            <strong>Page art not yet available</strong>
+            <span>The story beats are ready below. Return after the illustration is added.</span>
+          </div>
+        </div>
+        <figcaption>
+          <span id="comic-description">Illustrated story plate. All readable narrative is provided separately below, not flattened into the image.</span>
+          <a id="full-size-link" href="../../../docs/portland-desk/assets/comics/ep00-page.png" target="_blank" rel="noopener">Open full-size art (new tab)</a>
+        </figcaption>
+      </figure>
+
+      <section class="lettering" aria-labelledby="lettering-heading">
+        <div class="section-heading">
+          <div>
+            <div class="small-label">Live lettering layer</div>
+            <h3 id="lettering-heading">Story beats</h3>
+          </div>
+          <span id="beats-count" class="beat-count">5 scenes</span>
+        </div>
+        <ol id="beat-list" class="beat-list"></ol>
+        <p class="editorial-note">These are source-grounded scene summaries, not invented dialogue or a replacement for the complete chapter.</p>
+      </section>
+
+      <div class="chapter-bottom">
+        <a id="source-link" class="source-link" href="../../../docs/portland-desk/index.html#/narrative/00-the-four-rubber-bands">Read the complete chapter <span aria-hidden="true">↗</span></a>
+        <nav class="page-navigation" aria-label="Comic page navigation">
+          <button id="previous" type="button" class="page-button secondary">← Previous</button>
+          <button id="next" type="button" class="page-button primary">Next →</button>
+        </nav>
+      </div>
+      <p id="chapter-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>Portland Desk / Book 0 · Harrowmere Northwest Distribution &amp; Services</span>
+    <span>Visual review · Unpublished</span>
+  </footer>
+  <noscript><p class="no-script">JavaScript is needed for the chapter switcher. The original stories remain available in <a href="../../../docs/portland-desk/">Portland Desk</a>.</p></noscript>
+</body>
+</html>
