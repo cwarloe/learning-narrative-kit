@@ -194,3 +194,63 @@ user is `examples/itm310-exam2-cards/`: 185 Exam 2 terms, 137 cards in 11 decks,
 checked on both faces at phone, sideways-phone and desktop widths.
 The lesson: a component isn't shared until a second kind of page uses it. Test it there
 before calling it reusable.
+
+## Two voices, one clip: rendering story dialogue in ElevenLabs (December 2026)
+
+**The goal.** Turn a scene from one of Charles's stories into a 30 to 60 second audio clip
+where two characters of clearly different ages talk to each other. The test scene was the
+ending of the Austin & William story: William is 50, Austin is a young man, and the last
+exchange runs from "you know who really cares about you" to "And God loves both of us
+more." About 95 words, seven lines, roughly 40 to 45 seconds.
+
+**What we learned first.** The ElevenLabs connector takes one voice per speech request.
+There is no way to hand it a two-person script and get one file back. So the clip has to
+be built in pieces.
+
+**What worked: render each line, then stitch.**
+
+1. **Write the script as numbered lines**, one speaker per line, in speaking order. Keep
+   the author's words; trim only to fit the time.
+2. **Pick one voice per character** by age and gender with the voice search
+   (`age: young / middle_aged / old`, language `en`, and "conversational" as the use
+   case). If a search with free text comes back empty, drop the text and filter by age
+   and gender alone. For this scene: William = "Vestal" (calm, fatherly, middle-aged),
+   Austin = "Finn" (youthful, eager).
+3. **Build everything on one flow.** Create the flow first, then add one text-to-speech
+   node per line, each with its own voice, on the `eleven_v4` model. Label the nodes
+   `1 William`, `2 Austin`, and so on so the order is obvious on the canvas.
+4. **Add a few delivery tags** only at real emotional turns: `[gently]`, `[quietly]`,
+   `[softly]`, `[warmly]`. Ellipses give a thoughtful pause.
+5. **Render one take per line.** Seven lines cost about 611 credits, from 39 to 168
+   credits each depending on length.
+6. **Stitch with a Composition node** wired to all seven line nodes. Composition is free.
+
+**What went wrong, and what fixed it**
+
+| What went wrong | How it was found | What fixes it |
+|---|---|---|
+| The Composition node put each line on its own track, every one starting at 0:00, so all seven would have played at once | Reading the node's settings before running it | Rewrite the node's settings as one track holding all seven clips in order, with a pause (`gap_before`) before each |
+| Couldn't download the line files to join them with ffmpeg | The download was refused (the workspace can't reach ElevenLabs file storage) | Do the joining inside ElevenLabs with the Composition node |
+| The voice search for "young man earnest" returned nothing | Empty result | Search by filters (age, gender, use case) instead of free text |
+
+Pauses that sounded right on paper: 0.3 seconds before the first line, 0.6 to 0.7 between
+normal turns, 1.2 before the scene shift into "Good night, my brother," and a half-second
+fade on the last line.
+
+**Rules to carry forward**
+
+1. **One voice per request means one node per line.** Never merge a speaker's lines into
+   one node; the back-and-forth and each line's context are lost.
+2. **Read the stitch before you run it.** A timeline tool's default may stack clips
+   instead of lining them up. Check that there is one track, the clips are in script
+   order, and each has a pause.
+3. **Fix one line, not the scene.** Because every line is its own node, a bad read is a
+   re-render of that line plus a free re-run of the Composition. The other lines stay.
+4. **Listen before calling it done.** The tool can't hear the result. A person checks for
+   overlap, pacing and whether the two ages read as different people.
+
+**Where this could go next.** A third voice (a child, or an older narrator) is just more
+line nodes on the same track; the Mazzes scene, with William, Mazzes and Sarah, is a good
+candidate. For an audio drama feel, add room or phone effects after the Composition step,
+never before it. The same method could voice a Tamarack or Portland Desk scene as a
+listening companion to a chapter.
