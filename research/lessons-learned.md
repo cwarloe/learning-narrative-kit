@@ -254,3 +254,92 @@ line nodes on the same track; the Mazzes scene, with William, Mazzes and Sarah, 
 candidate. For an audio drama feel, add room or phone effects after the Composition step,
 never before it. The same method could voice a Tamarack or Portland Desk scene as a
 listening companion to a chapter.
+
+## Casting young voices, and writing for ElevenReader (December 2026)
+
+The follow-up session tested two things: finding believable teen and preteen voices, and
+getting ElevenReader to voice a four-person scene from prose.
+
+**ElevenLabs won't design a child's voice.** Asking voice design for "a 12 to 13 year old
+boy" was blocked for safety. This is why the library has almost no boy voices: new ones
+can't be made from a description. Don't reword the prompt to get around it. Two routes
+work instead:
+
+- **Existing kid-character voices in the library**, recorded by voice actors for cartoons
+  and games. This is the same idea as a grown woman voicing Bart Simpson for decades.
+- **Design an adult voice at the top of the age range.** "Eighteen or nineteen, voice
+  recently settled" went through, and it gave us Jesse.
+
+**What separates a 13-year-old voice from a 20-year-old one,** for anyone choosing or
+describing voices: the younger voice is higher (close to an octave), thinner, brighter,
+less steady (cracks and register flips), and quicker and more eager. The older voice is
+lower, has chest resonance underneath, is breathier, steadier, and more relaxed, with
+blurred word endings.
+
+**The prompt that made Jesse.** Voice design returns three previews for one charge; you
+save the one you like. Each new round makes brand-new voices, so it doesn't adjust a saved
+voice, and the sample line needs 100 to 1,000 characters.
+
+> A young man, eighteen or nineteen, whose voice has recently settled. Light tenor pitched
+> a touch higher than usual for a young adult male, lean, with only a thin layer of chest
+> resonance. A subtle, slightly nasal quality, noticeable but never whiny or exaggerated.
+> Clear, relaxed and casual, with a touch of breathiness but not whispery. Slightly dry
+> and understated, as if he's mildly amused and not trying to impress anyone. Easy pacing
+> with natural, unforced pauses; ends sentences flat rather than lifting them. Neutral
+> North American accent with a small-town, unpolished feel. Sounds like a real person
+> talking at work, not a narrator or announcer.
+
+The first round (without "a touch higher" and "slightly nasal") is saved as "Jesse"; the
+second as "Jesse v2." Describe qualities, never a celebrity's name: ElevenLabs doesn't copy
+real people's voices without their permission, and "not a narrator or announcer" keeps
+voice design from drifting into polished narration.
+
+**Voice keepers list.** All tested on the same Lego line; one take each. Costs are for a
+line of about 230 characters.
+
+| Voice | Feel | Voice ID | Notes |
+|---|---|---|---|
+| Jesse v2 (designed) | 18-19, light tenor, slightly nasal, dry | `pIVbzqfPJaRlfnIUnfHs` | Jesse in the Tamarack scenes |
+| Sheldon | nerdy, bright, natural voice cracks | `ujcXHLWtGPYXnqBoMBgg` | Closest to a 12-13-year-old mid-change |
+| Lip | sincere "younger brother" | `DGqQmo441r9TwJq0migX` | Quiet, earnest kid |
+| VALF | mischievous, sarcastic kid character | `loY1uopAz31XyhAEhNSa` | Bart-style energy |
+| Thomas | fast, raspy, flat young male | `IigRH4ZsY7dfxk9VRn2r` | Dry, cool characters (tested as Damian) |
+| Aaron | youthful boy-next-door | `B6uUx2p7cRgxseOUyP6P` | Sounds older teen |
+| Teddy Twinkle | sweet cartoon boy | `XjGYkUkzth8BPs29fmcV` | Youngest-sounding |
+| Austin Boy | timid, soft | `Xb3zeLrTi6F4ziIcXdwk` | About 2.4 times the cost of the others |
+| Kubie | quirky character | `yDJNUgk9tZXFACeZjI8W` | Cartoonish |
+| Piku | lively kid, Indian accent | `EeQEodFZVtBkjtgK3HBc` | |
+| Riley | a woman's voice built for kid lead roles | `Cq8gMra8w0trADKyB4Hi` | Nancy Cartwright approach; slight Southern lilt |
+| Spitfire | androgynous, fast, theatrical | `bxu4ptGyGRXdGcFkahWB` | Most Bart-like energy |
+| Sammy | androgynous, young, cute | `M563YhMmA0S8vEYwkgYa` | Reads younger |
+| Vinny | gender-neutral, young, friendly | `z3F2EkSTCKN7zCfB6PAJ` | Least cartoonish |
+| Isabel | soft-spoken teen girl (Australian) | `RwZADRjd8b3vxKTsTtLP` | Best teen girl found; American teen girls lean caricature |
+| Vestal | calm, fatherly, middle-aged | `80BSYnPfJdew4qey6gkW` | William in the Austin scene |
+| Finn | youthful, eager young man | `vBKc2FfBKJfcZNyEt1n6` | Austin in the Austin scene |
+
+**Cost lessons.** Two takes per line doubles the cost, so use one take when testing.
+Short lines are cheap (12 Jon-and-Damian lines came to about 460 credits). Some library
+voices carry a higher rate set by their creator; price a voice before building a whole
+scene on it.
+
+**Writing a scene for ElevenReader.** ElevenReader detects characters from the prose, the
+way a reader would, and the narrator reads everything outside the quotation marks. There
+is no markup to tell it who's speaking. "Jesse said, Curtis said" on every line works, but
+it gets tiresome to hear. What worked better, on a four-person scene ("Training Day," Colville,
+with Jesse, Curtis, Hailey and Dana):
+
+1. **Use action beats instead of "said."** Name the speaker by what they do, then give
+   the line: `Curtis leaned on the feed bin, arms crossed. "Nervous about what?"`
+2. **Leave a tag off only in a two-person back-and-forth**, and only for a line or two.
+   When a third person cuts in, add a beat.
+3. **One speaker per paragraph, straight quotes, and no bracketed tags** (ElevenReader may
+   read `[softly]` aloud). Put the emotion in the prose: "winced," "quietly," "for a long
+   moment he said nothing."
+4. **Check the cast it proposes before rendering.** New or minor characters are the ones
+   it mislabels.
+
+**When you want no narrator at all**, use ElevenLabs Studio: paste the lines as a plain
+script, highlight each one, and assign its voice. Delete the speaker labels first, or
+they get read aloud. Bracketed direction tags work there on Eleven v3 and v4 voices. The
+flow method above (one node per line, joined on one track) gets the same result, with
+someone else doing the clicking.
