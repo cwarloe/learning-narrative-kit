@@ -55,7 +55,7 @@ Prepare a short payment note, using a table or any clear format:
 3. State the releasable total, unresolved amount, and full calculated amount.
 4. Explain what you would change in the sheet and who must supply the missing evidence.
 
-Save your first answer before opening [feedback](practice-feedback.md). Compare the reasoning, then save corrections separately. A matching total with the wrong explanation still needs attention.
+Save your first answer before opening [feedback](practice-feedback.md). Compare the reasoning, then save corrections separately. A matching total with the wrong explanation still needs attention. For individualized feedback, use the [practice mentor](mentor.md) with your actual formulas and recommendation; do not read its example feedback before attempting the case.
 
 ## Come back later
 
