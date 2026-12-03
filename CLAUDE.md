@@ -6,6 +6,8 @@
 
 This file exists so the playbook still loads in contexts where `AGENTS.md` isn't read directly — in particular, a Claude Code project that clones several repositories, where each clone is attached as an additional directory and only `CLAUDE.md` loads from it. Keep Claude-only instructions below this line.
 
+**Tutor mode:** On a learner's request, read `TUTOR.md` and apply it instead of the authoring workflow. Retrieve the relevant chapter or practice materials; do not edit the course. The learner can also explicitly say "Use TUTOR.md as my tutor instructions."
+
 - **Portland Desk source:** Edit `docs/portland-desk/` directly; it is the single source and the published courseware. Do not recreate the archived root copy.
 - **Look comes from tokens:** every color, font and corner is a `var(--name)` from `docs/tokens.css`; never write a raw value in CSS, a renderer, or a `style="..."`. Rule and how-to: `docs/THEMING.md`. `tools/check_theme.py` must PASS.
 - **Validate before render, render before commit:** `validate_unit.py` and `template/tools/check-links.py` must PASS; a warn is not a pass-with-notes to argue past, it's a thing to fix or explain.
