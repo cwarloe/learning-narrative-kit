@@ -2,6 +2,8 @@
 
 Use this file when an LLM (or human) authors a new unit **without** a specialized bot. If anything conflicts, follow "Which document wins" below.
 
+**Learner mode:** If the user asks for tutoring, practice, or help learning from this material (rather than authoring or maintaining it), read [TUTOR.md](TUTOR.md) first and follow its learner-facing instructions. Keep repository operations read-only in that mode. Do not start the authoring workflow.
+
 ## Archived material (read this first)
 
 `archive/` holds superseded documents. Do not read it, cite it, or follow its rules unless the author names a specific file and asks you to. If an active document links into `archive/`, treat the link as history, not as a source. See `archive/README.md` for what moved and what replaced it. `docs/AUDIT-2026-10.md` records the documentation audit resolved on 2026-10-26.
