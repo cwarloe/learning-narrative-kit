@@ -46,6 +46,25 @@ A supplier reimbursement file has a total that looks ready to send. This is a st
 | S20 | Account B |
 | S40 | Account D |
 
+To make this real spreadsheet work, paste the first block into a blank worksheet named Claims and the second into a worksheet named Register (both at A1). These are the same facts as the tables, not an additional problem.
+
+```text
+Claim	Supplier ID	Approved units	Rate per unit
+C01	S10	10	4
+C02	S20	0	6
+C03	S30	5	8
+C04	S40	12	5
+```
+
+```text
+Supplier ID	Payment account
+S10	Account A
+S20	Account B
+S40	Account D
+```
+
+Build the calculated amount, matching account/status, and release decision in your own sheet. Keep the original facts unchanged. In a separate test copy, predict what would happen if the register owner supplied a verified S30 account, and then enter a clearly marked fictional test account. Does the full calculated amount change? Does the releasable amount change? Restore the initial data before giving the first handoff. This tests whether your sheet separates amount from authorization; the invented test account is not evidence that authorization exists.
+
 The current sheet uses an exact supplier lookup wrapped in `IFERROR(...,0)`. Missing accounts cause that row's payment to become zero. Policy requires an approved amount AND a verified payment account. It permits paying verified claims separately if unresolved claims are clearly listed for follow-up. Amounts are paid to the cent, with no $5 rounding.
 
 Prepare a short payment note, using a table or any clear format:
