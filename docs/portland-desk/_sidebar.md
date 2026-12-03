@@ -18,6 +18,7 @@
   * **Episode 04: The Name Is Not the Number**
     * [The Incident Story](narrative/04-the-name-is-not-the-number.md)
     * [The Hands-On Lab](workbench/04-the-name-is-not-the-number.md)
+    * [15-minute mentor practice](workbench/04-mentor-practice.md)
   * **Episode 05: The Wire Has Two Ends**
     * [The Incident Story](narrative/05-the-wire-has-two-ends.md)
     * [The Hands-On Lab](workbench/05-the-wire-has-two-ends.md)
