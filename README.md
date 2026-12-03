@@ -13,6 +13,10 @@ The story is not decoration. It is the thing that supplies **connectedness** —
 
 Interactive glosses (hover, sidebar) and review cards are optional layers for lookup and later retrieval. They are not the pedagogy.
 
+## Learn with an AI tutor
+
+Ask an existing AI assistant with repository access to read [TUTOR.md](TUTOR.md) and tutor you. The entry point routes you to Portland Desk, Crew Bonus, and other active story materials; it keeps independent solutions separate from worked examples. No separate tutor application is needed. If the model cannot retrieve the repository, attach the tutor file and relevant chapter or exercise.
+
 ## Hand this to an LLM
 
 **Start here:** [`AGENTS.md`](AGENTS.md) — full ship checklist, validate/render commands, copy-paste prompt, and links to track canon.
