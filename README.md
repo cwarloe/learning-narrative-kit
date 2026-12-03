@@ -83,7 +83,7 @@ Source: `docs/portland-desk/` (served at `/portland-desk/`). Canon: `docs/resear
 [The Crew Bonus companion](examples/excel-03-formulas-functions/practice.md) builds
 on the existing worked-example workbook: follow the example, complete a small check,
 then solve one supplier-payment problem. A separate filter-ordering problem is saved
-for a later session. First attempts and feedback revisions stay separate.
+for a later session. First attempts and feedback revisions stay separate. Use the [practice mentor](examples/excel-03-formulas-functions/mentor.md) for individualized help with actual formulas and decisions. The mentor complements the worked example and real spreadsheet; it does not turn the story into an assessment or replace the underlying tool.
 
 This is one runnable pilot, not a new requirement for every chapter. When adapting it,
 keep the chapter complete, use its existing worked example, and change the surface of
