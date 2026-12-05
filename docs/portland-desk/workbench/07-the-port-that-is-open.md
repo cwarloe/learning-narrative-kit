@@ -3,6 +3,7 @@
 > **The Situation:** Level 1 Service Desk Terminal • Operational Queue  
 > **Your Role:** Tier 1 Service Desk Specialist (under Desk Lead Jules Brooks)  
 > **The Objective:** Identify and replace unencrypted, cleartext legacy protocols (Telnet, HTTP, POP3, SMTP) with modern TLS encrypted standards across email, administration, and plant telemetry.  
+> **Tools:** Wireshark or TShark. For the SOC follow-up, use an authorized Security Onion Import lab.
 > **Estimated Time:** 40–50 minutes • Network Security & Protocol Hardening  
 
 
@@ -13,7 +14,7 @@
 
 * **Aligned Certification:** CompTIA Security+ (SY0-701)
 * **Exam Domains:** Domain 1.0 (Threats & Protocol Vulnerabilities) & Domain 3.0 (Security Architecture: Secure Transit Protocols)
-* **Core Competencies & Deliverables:** Cleartext vs Encrypted Protocol Matrix • Packet Capture Credential Extraction Drill • Mail Client Port & STARTTLS Drill • Call Your Shot 5-Case Gate • Standard Resolution & Security Escalation Note
+* **Core Competencies & Deliverables:** Cleartext vs Encrypted Protocol Matrix • Wireshark Packet Analysis • Mail Client Port & STARTTLS Drill • Call Your Shot 5-Case Gate • Standard Resolution & Security Escalation Note
 
 </details>
 
@@ -22,7 +23,7 @@
 
 ## Worked Example: The open-port queue
 
-This lab starts with the same incident Ethan worked in the chapter, with the answer known. Read it as a demonstration, then use the sections below to practice each step. Section 6 gives you one new problem that works the same way.
+Read the <a href="#/narrative/07-the-port-that-is-open">incident story</a> and the worked example below. Then open the packet capture and gather the evidence you would put in Jared’s ticket. Section 6 gives you a new problem to solve.
 
 **The incident.** A scan showed RDP, LDAP, FTP, Telnet, and SNMP `public` in use, and Sam, a contractor on the road, asked for 3389 to the internet.
 
@@ -31,6 +32,89 @@ This lab starts with the same incident Ethan worked in the chapter, with the ans
 3. Swap each protocol for its secure twin: VPN plus a jump host for RDP, LDAPS on 636, SFTP, SSH, and SNMPv3.
 4. Where a device cannot run the secure twin, isolate it on a management VLAN behind a jump host.
 5. Result: a narrow firewall rule, six old switches patched around instead of fixed, and a Saturday outage when the jump host rebooted.
+
+---
+
+## Packet lab — The Cleartext Telnet Trap
+
+Jared from Network Operations filed ticket **`INC0063140`**. His old script uses Telnet to reach the Building C closet switch at `10.0.4.15`. He wants to use it again to fix a VLAN. Use the <a href="artifacts/jared-telnet-capture.pcap" download>training capture from his previous session</a> to explain what the next run would expose. The capture is dated **August 5, 2025**. Wireshark can display times in your local time zone.
+
+### Open the capture in Wireshark
+
+1. Download `jared-telnet-capture.pcap`. In [Wireshark](https://www.wireshark.org/download.html), choose **File → Open** and select the file.
+2. Apply the display filter `tcp.port == 23`. Select a packet and choose **Analyze → Follow → TCP Stream**. Read both directions. Identify the two endpoints and the two prompts that immediately precede client input.
+3. Return to the packet list. Find the frame range for the login input and the range for the privileged input. Describe what could be read on the wire and whether the switch echoed that input. If you need help finding a stream, the <a href="assets/video/wireshark-find-the-conversation.mp4">two-minute Wireshark walkthrough</a> uses a different conversation from the same file.
+4. Write a short reply to Jared. Cite the endpoint, port, and frame ranges as evidence. Describe the exposure, who owns the fix, and how they should verify the replacement before closing the request. Leave the training credential values out of the ticket.
+
+For command-line practice, use `tshark -r jared-telnet-capture.pcap -Y "tcp.port == 23" -x` from the download directory to list the same packets with their bytes in hex and ASCII. The capture models individual keystrokes; real TCP can carry several keystrokes in one segment.
+
+<details>
+<summary>Worked review and packet table — open after writing your reply</summary>
+
+The two prompts are visible in frames 105 and 125. The workstation sends the login input in frames 106–122 and the privileged input in frames 126–135. The switch did not echo those characters in the capture. Each value is still readable on the wire. Network Operations should treat both credentials as exposed, rotate them, move the script to SSH, and confirm the replacement works before retiring Telnet.
+
+The table uses Portland time (PDT). This training file omits some acknowledgment packets and simplifies the `enable` exchange.
+
+```console
+caption: Wireshark / tcpdump Stream Reassembly · Filter: tcp.port == 23
+
+No.   Time        Source          Destination     Proto  Info
+-----------------------------------------------------------------------------------------
+101   08:44:12    192.168.10.45   10.0.4.15       TCP    51240 > 23 [SYN] Seq=0 Win=64240
+102   08:44:12    10.0.4.15       192.168.10.45   TCP    23 > 51240 [SYN, ACK] Seq=0
+103   08:44:12    192.168.10.45   10.0.4.15       TCP    51240 > 23 [ACK] Seq=1
+104   08:44:13    10.0.4.15       192.168.10.45   TELNET User Access Verification
+105   08:44:13    10.0.4.15       192.168.10.45   TELNET Password:
+106   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: C
+107   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 1
+108   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: s
+109   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: c
+110   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: o
+111   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: _
+112   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: S
+113   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: w
+114   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: !
+115   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: t
+116   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: c
+117   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: h
+118   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: _
+119   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 2
+120   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 0
+121   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 2
+122   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 5
+123   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: \r\n
+124   08:44:15    10.0.4.15       192.168.10.45   TELNET Switch-Closet-C> enable
+125   08:44:15    10.0.4.15       192.168.10.45   TELNET Password:
+126   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: E
+127   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: n
+128   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: a
+129   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: b
+130   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: l
+131   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: e
+132   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: !
+133   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: 2
+134   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: 4
+135   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: 7
+136   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: \r\n
+137   08:44:17    10.0.4.15       192.168.10.45   TELNET Switch-Closet-C#
+```
+
+**Login Password:** `C1sco_Sw!tch_2025`
+
+**Enable Password:** `Enable!247`
+
+</details>
+
+### SOC follow-up in Security Onion
+
+Use the same file in your authorized Security Onion Import lab. Allow about 10 minutes after the packet exercise. See the [NADF setup guide](https://github.com/cwarloe/network-analyst-development-framework/blob/main/lab/security-onion-setup.md) if you need a lab.
+
+1. In **Grid**, expand the Import node and choose **Upload PCAP/EVTX**. Import the file by itself and open the completion link. Reuse that link if the file is already imported.
+2. In **Hunt**, keep the import’s `import.id` filter. If the view is empty or starts at **Last 24 Hours**, use an absolute time range of **August 5, 2025, 15:43:32–15:44:18 UTC**. Check that the entire window is covered in the console’s time zone.
+3. Add `AND destination.ip:10.0.4.15 AND destination.port:23` to the import filter. Open a matching event and record what the indexed fields establish about the endpoints, port, and time. If an event offers **Actions → PCAP**, follow it and compare with the local capture. If the filter returns no events, rerun the import-only search and review the datasets and fields your import produced. The original PCAP remains the evidence for the protocol and payload.
+4. Add a sentence to your reply that separates what the indexed record showed from what you had to inspect in Wireshark. Explain why finding traffic on port 23 alone would be insufficient to report an exposed password.
+
+The packet evidence has been verified against the training file. The exact Hunt records and packet pivot for this file await live verification in Security Onion 3.4.0. [Grid import](https://docs.securityonion.net/en/3/main/grid/) · [PCAP actions](https://docs.securityonion.net/en/3/main/pcap/)
 
 ---
 
@@ -101,91 +185,6 @@ flowchart TD
 
 ## 3. Quick Checks & Skill Reps
 
-### Drill 1: The Cleartext Telnet Trap (Packet Capture Analysis)
-
-#### The Scenario
-Jared from Network Operations filed ticket **`INC0063140`**. A switch in a Building C closet (`10.0.4.15`) has a VLAN set wrong, and his old configuration script expects Telnet. He says: *"I Telnet in, type the enable password, fix the VLAN, hang up. Ten minutes."*
-
-Before replying, you pull an actual packet capture ([`artifacts/jared-telnet-capture.pcap`](../artifacts/jared-telnet-capture.pcap)) taken from a span port on that management segment during Jared's previous run, a week before the ticket (Tuesday, August 5, 2025). The table below shows frames 101 to 137 of it, filtered to port 23. You can read the table here, or open the file in Wireshark:
-
-> **About this file.** The times in the table are Portland time (PDT). Wireshark shows times in your own computer's time zone, so your clock column may read a few hours off; the frame numbers and the data are the same. The file was built for this practice rep, and it is simpler than a live capture in two ways. It leaves out the switch's bare acknowledgment frames. And frame 124 shows the `enable` command arriving as one line, where a live session would show six typed characters, each one sent back by the switch. Jared's workstation and the switch sit on different subnets, so in the Ethernet layer every frame goes to or comes from the default gateway's MAC address, the rule from Episode 3.
-
-```console
-caption: Wireshark / tcpdump Stream Reassembly · Filter: tcp.port == 23
-
-No.   Time        Source          Destination     Proto  Info
------------------------------------------------------------------------------------------
-101   08:44:12    192.168.10.45   10.0.4.15       TCP    51240 > 23 [SYN] Seq=0 Win=64240
-102   08:44:12    10.0.4.15       192.168.10.45   TCP    23 > 51240 [SYN, ACK] Seq=0
-103   08:44:12    192.168.10.45   10.0.4.15       TCP    51240 > 23 [ACK] Seq=1
-104   08:44:13    10.0.4.15       192.168.10.45   TELNET User Access Verification
-105   08:44:13    10.0.4.15       192.168.10.45   TELNET Password: 
-106   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: C
-107   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 1
-108   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: s
-109   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: c
-110   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: o
-111   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: _
-112   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: S
-113   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: w
-114   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: !
-115   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: t
-116   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: c
-117   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: h
-118   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: _
-119   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 2
-120   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 0
-121   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 2
-122   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: 5
-123   08:44:14    192.168.10.45   10.0.4.15       TELNET Data: \r\n
-124   08:44:15    10.0.4.15       192.168.10.45   TELNET Switch-Closet-C> enable
-125   08:44:15    10.0.4.15       192.168.10.45   TELNET Password: 
-126   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: E
-127   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: n
-128   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: a
-129   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: b
-130   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: l
-131   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: e
-132   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: !
-133   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: 2
-134   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: 4
-135   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: 7
-136   08:44:16    192.168.10.45   10.0.4.15       TELNET Data: \r\n
-137   08:44:17    10.0.4.15       192.168.10.45   TELNET Switch-Closet-C#
-```
-
-<video controls width="100%" src="assets/video/wireshark-find-the-conversation.mp4">Video: Wireshark, find one conversation (2:08)</video>
-
-> **New to Wireshark?** Watch the two-minute primer first: [Wireshark: find one conversation](../assets/video/wireshark-find-the-conversation.mp4). It uses the same capture file but a different conversation, so it won't give away your answers. The dates you see in the video are not the dates in your file, but the steps are the same. If you'd rather read the steps:
->
-> 1. **File → Open** the capture. The **Protocol** column tells you what kind of traffic each packet is.
-> 2. Type a filter in the bar and press **Enter**. `dns` shows name lookups. `udp.port == 514` shows log messages. Hidden packets aren't deleted, and **Clear** brings them back.
-> 3. Hide traffic you don't need, for example `not arp and not icmp`.
-> 4. Right-click a packet, then **Follow** and pick the stream type, to read a whole conversation as text.
-> 5. No screen to click on? `tshark -r artifacts/jared-telnet-capture.pcap -Y "udp.port == 514"` runs the same filter.
-
-#### Your Analysis Task
-1. What was the exact login password entered in lines 106–122?
-2. What was the privileged enable password entered in lines 126–135?
-3. Why does Telnet transmit individual keystrokes in separate single-byte packets?
-4. What is the immediate remediation for the script and the switch?
-
-<details>
-<summary>Solution & Lead Tech Review</summary>
-
-**Jules' Analysis:**
-1. **Login Password:** `C1sco_Sw!tch_2025`
-2. **Enable Password:** `Enable!247`
-3. **Transmission Mechanism:** At the start of a session like this one, the Telnet client and the switch agree to work one character at a time. From then on the client sends each keystroke the moment it is typed, so each one travels in its own TCP segment. A switch sends ordinary commands back so they show on the screen, but it does not send password characters back. That is why frames 106 to 122 and 126 to 135 run from the workstation to the switch with nothing coming back between them. Jared's screen stayed blank while he typed, and it made no difference: every character still crossed the wire unencrypted. Anyone running `tcpdump` or Wireshark on the segment does not even need to crack a hash. The credentials stream across their console in real time.
-4. **Remediation:**
-   - **Immediately rotate** both the console password and the privileged `enable secret` on all switches sharing this management template.
-   - Reconfigure switch daemon: `crypto key generate rsa modulus 4096` and `transport input ssh` on line vty 0 15 (disabling Telnet entirely).
-   - Rewrite Jared's Python script to use `paramiko` or `netmiko` targeting **TCP Port 22** with public-key authentication (`id_ed25519`).
-</details>
-
-
----
-
 ### Drill 2: Mail Client Configuration Triage (Maya Lin)
 
 #### The Scenario
@@ -244,52 +243,6 @@ TcpTestSucceeded : True
 
 ---
 
-
-### 2.3 Interactive Diagnostic Console: Live Telemetry & Triage
-
-Use the interactive console below to test commands, inspect telemetry, and verify your troubleshooting steps.
-
-```lnk-terminal
-title: "CONSOLE: BUILDING C CLOSET SWITCH (10.0.4.15)"
-shell: "cmd"
-prompt: "C:\Security> "
-replay: true
-objectives:
-  - id: "obj-nmap"
-    label: "Scan management ports on Jared's Building C switch"
-    trigger: "nmap -sS -p 22,23,80,443 10.0.4.15"
-  - id: "obj-banner"
-    label: "See what a Telnet session to the switch exposes"
-    trigger: "telnet 10.0.4.15 23"
-  - id: "obj-ssh"
-    label: "Verify encrypted SSH management on port 22"
-    trigger: "ssh jared@10.0.4.15"
----
-nmap -sS -p 22,23,80,443 10.0.4.15: |
-  Starting Nmap scan on 10.0.4.15...
-  PORT     STATE SERVICE
-  22/tcp   OPEN    ssh (Cisco SSH 2.0)
-  23/tcp   OPEN    telnet (CLEARTEXT AUTH)
-  80/tcp   OPEN    http
-  443/tcp  OPEN    https
-  Warning: Port 23 sends passwords in plain ASCII frames.
-
-telnet 10.0.4.15 23: |
-  Connecting to 10.0.4.15...
-  User Access Verification
-  Password:
-  WARNING: Cleartext session. Every keystroke is readable on the management span.
-  Action: Use SSH on port 22. This switch supports it.
-
-ssh jared@10.0.4.15: |
-  (jared@10.0.4.15) Password:
-  Switch-Closet-C#
-  Encrypted session established with AES-256-GCM.
-  [OK] Jared can fix the VLAN over SSH. Port 23 can be closed.
-
-```
-
----
 
 ### Quick Check 3: Call Your Shot: Predict Before You Look
 
