@@ -30,6 +30,7 @@
   * **Episode 07: The Port That Is Open**
     * [The Incident Story](narrative/07-the-port-that-is-open.md)
     * [The Hands-On Lab](workbench/07-the-port-that-is-open.md)
+    * [15-minute mentor practice](workbench/07-mentor-practice.md)
   * **Episode 08: Prove Who You Are**
     * [The Incident Story](narrative/08-prove-who-you-are.md)
     * [The Hands-On Lab](workbench/08-prove-who-you-are.md)

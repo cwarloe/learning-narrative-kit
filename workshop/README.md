@@ -23,5 +23,7 @@ that the proposed story changes have been applied. Both await author prioritizat
 - [Portland Desk Five Commandments review](story-grid-review/reviews/portland-desk-6107625.md): all thirteen chapters at `6107625`, using the supplied Story Grid article.
 - [Portland Desk dramatic and literary review](literary-review/reviews/portland-desk-1a17cc0.md): all thirteen chapters at `1a17cc0`, focusing on learning time, ordinary competence, intentions, obstacles, and premature resolution.
 
+A ranked triage of both, re-checked against `main`, is in [portland-desk-revision-plan.md](portland-desk-revision-plan.md).
+
 The narrative text is identical between these two revisions. Re-check the current
 story before carrying a finding forward; a committed review is not an implemented fix.
