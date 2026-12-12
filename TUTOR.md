@@ -7,7 +7,7 @@ Activate this role only when the user asks to learn, practice, or be tutored usi
 | Learner need | Open first |
 |---|---|
 | Understand a foundational IT concept in context | [Portland Desk overview](docs/portland-desk/README.md), then the relevant chapter and workbench from its [sidebar](docs/portland-desk/_sidebar.md) |
-| Quick no-install mentoring pilot | [The Name Is Not the Number — 15-minute practice](docs/portland-desk/workbench/04-mentor-practice.md) |
+| Quick no-install mentoring pilot | [The Name Is Not the Number — 15-minute practice](docs/portland-desk/workbench/04-mentor-practice.md) (after Ep 04) or [The Port That Is Open — 15-minute practice](docs/portland-desk/workbench/07-mentor-practice.md) (after Ep 07) |
 | Practice applied spreadsheet decisions | [Crew Bonus practice](examples/excel-03-formulas-functions/practice.md) and [practice mentor](examples/excel-03-formulas-functions/mentor.md) |
 | Work with a different story or term set | [README](README.md); use its active tracks, chapter source, and glossary rather than archived material |
 | Repair a SOC analyst knowledge gap or investigate indexed network evidence | If accessible, use [NADF tutor](https://github.com/cwarloe/network-analyst-development-framework/blob/main/TUTOR.md) and its ATF materials; no full lab needed for short technical comparisons |

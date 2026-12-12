@@ -72,6 +72,6 @@ Throughout your time on the desk, keep Jules Brooks's four sticky notes in mind:
 
 ## Ready to Begin?
 
-For a short no-install pilot after studying Episode 04, try [The Name Is Not the Number — mentor practice](workbench/04-mentor-practice.md). Work from a new ticket, explain what the evidence establishes, and get individualized feedback on your handoff.
+For a short no-install pilot after studying Episode 04, try [The Name Is Not the Number — mentor practice](workbench/04-mentor-practice.md). Work from a new ticket, explain what the evidence establishes, and get individualized feedback on your handoff. After Episode 07, [The Port That Is Open — mentor practice](workbench/07-mentor-practice.md) does the same for a port-21 ticket where the port number alone settles nothing.
 
 Start at the beginning with **[Episode 00: The Four Rubber Bands](narrative/00-the-four-rubber-bands.md)**, or choose any incident from the sidebar to patch a specific gap in your knowledge.
